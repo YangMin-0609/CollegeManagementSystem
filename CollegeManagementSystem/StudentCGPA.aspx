@@ -1,4 +1,4 @@
-﻿﻿<%@ Page Title="My CGPA" Language="C#" AutoEventWireup="true" %>
+﻿<%@ Page Title="My CGPA" Language="C#" AutoEventWireup="true" %>
 <%@ Import Namespace="System.Data" %>
 <%@ Import Namespace="System.Data.SqlClient" %>
 <%@ Import Namespace="System.Collections.Generic" %>

@@ -1,0 +1,354 @@
+USE [CollegeDB];
+GO
+
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+-- ============================================================
+-- Table: Users
+-- ============================================================
+CREATE TABLE [dbo].[Users](
+    [UserID]       INT           IDENTITY(1,1) NOT NULL,
+    [User_Role]    VARCHAR(50)   NOT NULL,
+    [Email]        VARCHAR(255)  NOT NULL,
+    [PasswordHash] VARCHAR(255)  NULL,
+    [IsActive]     BIT           NULL,
+    [CreatedAt]    DATETIME      NULL,
+    [LastLogin]    DATETIME      NULL,
+    CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED ([UserID] ASC),
+    CONSTRAINT [UQ_Users_Email] UNIQUE NONCLUSTERED ([Email] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: Course
+-- ============================================================
+CREATE TABLE [dbo].[Course](
+    [CourseID]          INT           IDENTITY(1,1) NOT NULL,
+    [Course_Name]       VARCHAR(200)  NOT NULL,
+    [Course_Code]       VARCHAR(50)   NULL,
+    [Course_Description] TEXT         NULL,
+    [Course_Date]       DATE          NULL,
+    [Credits]           INT           NULL,
+    [IsActive]          BIT           NULL,
+    CONSTRAINT [PK_Course] PRIMARY KEY CLUSTERED ([CourseID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: Student
+-- ============================================================
+CREATE TABLE [dbo].[Student](
+    [StudentID]              INT           IDENTITY(1,1) NOT NULL,
+    [UserID]                 INT           NOT NULL,
+    [Student_Name]           VARCHAR(200)  NOT NULL,
+    [Student_DOB]            DATE          NOT NULL,
+    [Student_Email]          VARCHAR(200)  NOT NULL,
+    [Student_PhoneNumber]    VARCHAR(200)  NOT NULL,
+    [Student_EnrolmentYear]  DATE          NOT NULL,
+    [Student_EnrolmentStatus] BIT          NOT NULL,
+    CONSTRAINT [PK_Student] PRIMARY KEY CLUSTERED ([StudentID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: Lecturer
+-- ============================================================
+CREATE TABLE [dbo].[Lecturer](
+    [LecturerID]          INT           IDENTITY(1,1) NOT NULL,
+    [UserID]              INT           NOT NULL,
+    [Lecturer_Name]       VARCHAR(200)  NOT NULL,
+    [Lecturer_DOB]        DATE          NOT NULL,
+    [Lecturer_Email]      VARCHAR(200)  NOT NULL,
+    [Lecturer_JoinDate]   DATE          NOT NULL,
+    [Lecturer_PhoneNumber] VARCHAR(200) NOT NULL,
+    CONSTRAINT [PK_Lecturer] PRIMARY KEY CLUSTERED ([LecturerID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: HOP
+-- ============================================================
+CREATE TABLE [dbo].[HOP](
+    [HOPID]           INT           IDENTITY(1,1) NOT NULL,
+    [HOP_Name]        VARCHAR(200)  NOT NULL,
+    [UserID]          INT           NOT NULL,
+    [HOP_DOB]         DATE          NOT NULL,
+    [HOP_Email]       VARCHAR(500)  NOT NULL,
+    [HOP_PhoneNumber] VARCHAR(200)  NOT NULL,
+    [HOP_JoinDate]    VARCHAR(200)  NOT NULL,
+    CONSTRAINT [PK_HOP] PRIMARY KEY CLUSTERED ([HOPID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: Payment
+-- ============================================================
+CREATE TABLE [dbo].[Payment](
+    [PaymentID]     INT           IDENTITY(1,1) NOT NULL,
+    [StudentID]     INT           NOT NULL,
+    [Ammount]       INT           NOT NULL,          -- original spelling kept
+    [PaymentDate]   DATE          NOT NULL,
+    [PaymentMethod] VARCHAR(200)  NOT NULL,
+    [PaymentStatus] BIT           NOT NULL,
+    CONSTRAINT [PK_Payment] PRIMARY KEY CLUSTERED ([PaymentID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: Subject
+-- ============================================================
+CREATE TABLE [dbo].[Subject](
+    [SubjectID]    INT           IDENTITY(1,1) NOT NULL,
+    [Subject_Name] VARCHAR(200)  NOT NULL,
+    [CourseID]     INT           NOT NULL,
+    [Subject_Code] VARCHAR(50)   NULL,
+    [Lecturer_Id]  INT           NULL,
+    [Credits]      INT           NULL,
+    [Semester]     INT           NOT NULL,
+    [Year]         INT           NOT NULL,
+    CONSTRAINT [PK_Subject] PRIMARY KEY CLUSTERED ([SubjectID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: AcademicCalendar
+-- ============================================================
+CREATE TABLE [dbo].[AcademicCalendar](
+    [CalendarID]  INT           IDENTITY(1,1) NOT NULL,
+    [EventName]   VARCHAR(255)  NOT NULL,
+    [EventDate]   DATE          NOT NULL,
+    [Description] TEXT          NULL,
+    [EventType]   VARCHAR(50)   NOT NULL,
+    [IsActive]    BIT           NULL,
+    CONSTRAINT [PK_AcademicCalendar] PRIMARY KEY CLUSTERED ([CalendarID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: Announcement
+-- ============================================================
+CREATE TABLE [dbo].[Announcement](
+    [AnnouncementID] INT           IDENTITY(1,1) NOT NULL,
+    [UserID]         INT           NOT NULL,
+    [Title]          VARCHAR(255)  NOT NULL,
+    [Content]        TEXT          NOT NULL,
+    [TargetRole]     VARCHAR(50)   NULL,
+    [PostedDate]     DATETIME      NULL,
+    [ExpiryDate]     DATETIME      NULL,
+    [IsActive]       BIT           NULL,
+    CONSTRAINT [PK_Announcement] PRIMARY KEY CLUSTERED ([AnnouncementID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: ATTENDENCE
+-- ============================================================
+CREATE TABLE [dbo].[ATTENDENCE](
+    [AttendenceID]   INT  IDENTITY(1,1) NOT NULL,
+    [StudentID]      INT  NOT NULL,
+    [UserID]         INT  NOT NULL,
+    [AttendenceDate] DATE NOT NULL,
+    [Attendence]     BIT  NOT NULL,
+    CONSTRAINT [PK_ATTENDENCE] PRIMARY KEY CLUSTERED ([AttendenceID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: CourseManagement
+-- ============================================================
+CREATE TABLE [dbo].[CourseManagement](
+    [CourseManagementID] INT IDENTITY(1,1) NOT NULL,
+    [CourseID]           INT NOT NULL,
+    [UserID]             INT NOT NULL,
+    CONSTRAINT [PK_CourseManagement] PRIMARY KEY CLUSTERED ([CourseManagementID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: FeeManagement
+-- ============================================================
+CREATE TABLE [dbo].[FeeManagement](
+    [FeeID]       INT           IDENTITY(1,1) NOT NULL,
+    [UserID]      INT           NOT NULL,
+    [StudentID]   INT           NOT NULL,
+    [PaymentID]   INT           NOT NULL,
+    [PaymentYear] INT           NOT NULL,
+    [Semester]    INT           NOT NULL,
+    [PayMethod]   VARCHAR(200)  NOT NULL,
+    [PayStatus]   BIT           NOT NULL,
+    CONSTRAINT [PK_FeeManagement] PRIMARY KEY CLUSTERED ([FeeID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: Performance
+-- ============================================================
+CREATE TABLE [dbo].[Performance](
+    [PerformanceID]   INT            IDENTITY(1,1) NOT NULL,
+    [UserID]          INT            NOT NULL,
+    [CourseID]        INT            NOT NULL,
+    [StudentID]       INT            NOT NULL,
+    [CGPA]            VARCHAR(20)    NOT NULL,
+    [AssignmentMarks] DECIMAL(5,2)   NULL,
+    [MidTermMarks]    DECIMAL(5,2)   NULL,
+    [FinalMarks]      DECIMAL(5,2)   NULL,
+    [TotalMarks]      DECIMAL(5,2)   NULL,
+    [Grade]           VARCHAR(2)     NULL,
+    [Remarks]         TEXT           NULL,
+    [IsPublished]     BIT            NULL,
+    CONSTRAINT [PK_Performance] PRIMARY KEY CLUSTERED ([PerformanceID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: StudentEnrollment
+-- ============================================================
+CREATE TABLE [dbo].[StudentEnrollment](
+    [EnrollmentID]   INT           IDENTITY(1,1) NOT NULL,
+    [StudentID]      INT           NOT NULL,
+    [SubjectID]      INT           NOT NULL,
+    [EnrollmentDate] DATETIME      NULL,
+    [Status]         VARCHAR(20)   NULL,
+    [DroppedDate]    DATETIME      NULL,
+    CONSTRAINT [PK_StudentEnrollment] PRIMARY KEY CLUSTERED ([EnrollmentID] ASC)
+);
+GO
+
+-- ============================================================
+-- Table: SubjectManagement
+-- ============================================================
+CREATE TABLE [dbo].[SubjectManagement](
+    [SubjectManagementID] INT IDENTITY(1,1) NOT NULL,
+    [SubjectID]           INT NOT NULL,
+    [UserID]              INT NOT NULL,
+    CONSTRAINT [PK_SubjectManagement] PRIMARY KEY CLUSTERED ([SubjectManagementID] ASC)
+);
+GO
+
+-- ============================================================
+-- Add DEFAULT constraints
+-- ============================================================
+ALTER TABLE [dbo].[Users] ADD DEFAULT ((1)) FOR [IsActive];
+GO
+ALTER TABLE [dbo].[Users] ADD DEFAULT (GETDATE()) FOR [CreatedAt];
+GO
+
+ALTER TABLE [dbo].[Course] ADD DEFAULT ((3)) FOR [Credits];
+GO
+ALTER TABLE [dbo].[Course] ADD DEFAULT ((1)) FOR [IsActive];
+GO
+
+ALTER TABLE [dbo].[Subject] ADD DEFAULT ((3)) FOR [Credits];
+GO
+ALTER TABLE [dbo].[Subject] ADD DEFAULT ((1)) FOR [Semester];
+GO
+ALTER TABLE [dbo].[Subject] ADD DEFAULT ((2024)) FOR [Year];
+GO
+
+ALTER TABLE [dbo].[AcademicCalendar] ADD DEFAULT ((1)) FOR [IsActive];
+GO
+
+ALTER TABLE [dbo].[Announcement] ADD DEFAULT ('All') FOR [TargetRole];
+GO
+ALTER TABLE [dbo].[Announcement] ADD DEFAULT (GETDATE()) FOR [PostedDate];
+GO
+ALTER TABLE [dbo].[Announcement] ADD DEFAULT ((1)) FOR [IsActive];
+GO
+
+ALTER TABLE [dbo].[Performance] ADD DEFAULT ((0)) FOR [IsPublished];
+GO
+
+ALTER TABLE [dbo].[StudentEnrollment] ADD DEFAULT (GETDATE()) FOR [EnrollmentDate];
+GO
+ALTER TABLE [dbo].[StudentEnrollment] ADD DEFAULT ('Enrolled') FOR [Status];
+GO
+
+-- ============================================================
+-- Add FOREIGN KEY constraints
+-- ============================================================
+ALTER TABLE [dbo].[Student] ADD CONSTRAINT [FK_Student_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[Lecturer] ADD CONSTRAINT [FK_Lecturer_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[HOP] ADD CONSTRAINT [FK_HOP_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[Payment] ADD CONSTRAINT [FK_Payment_Student]
+    FOREIGN KEY ([StudentID]) REFERENCES [dbo].[Student] ([StudentID]);
+GO
+
+ALTER TABLE [dbo].[Subject] ADD CONSTRAINT [FK_Subject_Course]
+    FOREIGN KEY ([CourseID]) REFERENCES [dbo].[Course] ([CourseID]);
+GO
+
+ALTER TABLE [dbo].[Subject] ADD CONSTRAINT [FK_Subject_Lecturer]
+    FOREIGN KEY ([Lecturer_Id]) REFERENCES [dbo].[Lecturer] ([LecturerID]);
+GO
+
+ALTER TABLE [dbo].[Announcement] ADD CONSTRAINT [FK_Announcement_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[ATTENDENCE] ADD CONSTRAINT [FK_ATTENDENCE_Student]
+    FOREIGN KEY ([StudentID]) REFERENCES [dbo].[Student] ([StudentID]);
+GO
+
+ALTER TABLE [dbo].[ATTENDENCE] ADD CONSTRAINT [FK_ATTENDENCE_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[CourseManagement] ADD CONSTRAINT [FK_CourseManagement_Course]
+    FOREIGN KEY ([CourseID]) REFERENCES [dbo].[Course] ([CourseID]);
+GO
+
+ALTER TABLE [dbo].[CourseManagement] ADD CONSTRAINT [FK_CourseManagement_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[FeeManagement] ADD CONSTRAINT [FK_FeeManagement_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[FeeManagement] ADD CONSTRAINT [FK_FeeManagement_Student]
+    FOREIGN KEY ([StudentID]) REFERENCES [dbo].[Student] ([StudentID]);
+GO
+
+ALTER TABLE [dbo].[FeeManagement] ADD CONSTRAINT [FK_FeeManagement_Payment]
+    FOREIGN KEY ([PaymentID]) REFERENCES [dbo].[Payment] ([PaymentID]);
+GO
+
+ALTER TABLE [dbo].[Performance] ADD CONSTRAINT [FK_Performance_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO
+
+ALTER TABLE [dbo].[Performance] ADD CONSTRAINT [FK_Performance_Course]
+    FOREIGN KEY ([CourseID]) REFERENCES [dbo].[Course] ([CourseID]);
+GO
+
+ALTER TABLE [dbo].[Performance] ADD CONSTRAINT [FK_Performance_Student]
+    FOREIGN KEY ([StudentID]) REFERENCES [dbo].[Student] ([StudentID]);
+GO
+
+ALTER TABLE [dbo].[StudentEnrollment] ADD CONSTRAINT [FK_StudentEnrollment_Student]
+    FOREIGN KEY ([StudentID]) REFERENCES [dbo].[Student] ([StudentID]);
+GO
+
+ALTER TABLE [dbo].[StudentEnrollment] ADD CONSTRAINT [FK_StudentEnrollment_Subject]
+    FOREIGN KEY ([SubjectID]) REFERENCES [dbo].[Subject] ([SubjectID]);
+GO
+
+ALTER TABLE [dbo].[SubjectManagement] ADD CONSTRAINT [FK_SubjectManagement_Subject]
+    FOREIGN KEY ([SubjectID]) REFERENCES [dbo].[Subject] ([SubjectID]);
+GO
+
+ALTER TABLE [dbo].[SubjectManagement] ADD CONSTRAINT [FK_SubjectManagement_Users]
+    FOREIGN KEY ([UserID]) REFERENCES [dbo].[Users] ([UserID]);
+GO

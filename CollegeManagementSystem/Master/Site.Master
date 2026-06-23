@@ -1,0 +1,33 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.Master.cs" Inherits="CollegeManagementSystem.Master.Site" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>College Management System - HOP</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <a class="navbar-brand" href="~/HOP/Dashboard.aspx" runat="server">HOP Dashboard</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/Courses.aspx" runat="server">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/Subjects.aspx" runat="server">Subjects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/RegisterLecturer.aspx" runat="server">Add Lecturer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/RegisterStudent.aspx" runat="server">Add Student</a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/Enrolments.aspx" runat="server">Enrolments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/Calendar.aspx" runat="server">Calendar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/Announcements.aspx" runat="server">Announcements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="~/HOP/Reports.aspx" runat="server">Reports</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="~/Account/Login.aspx?logout=1" runat="server">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="container mt-4">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+    </form>
+</body>
+</html>

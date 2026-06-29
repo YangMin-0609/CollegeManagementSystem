@@ -188,13 +188,12 @@ CREATE TABLE Announcement
 (
     AnnouncementID INT IDENTITY(1,1) PRIMARY KEY,
     UserID INT NOT NULL,
-    SubjectID INT,
+    SubjectID INT NULL,
     Title VARCHAR(255) NOT NULL,
+    Message VARCHAR(MAX) NOT NULL,
     Content VARCHAR(MAX) NOT NULL,
     TargetRole VARCHAR(50) DEFAULT 'All',
-    PostedDate DATETIME DEFAULT GETDATE(),
-    ExpiryDate DATETIME,
-    IsActive BIT DEFAULT 1,
+    CreatedDate DATETIME DEFAULT GETDATE(),
 
     FOREIGN KEY (UserID) REFERENCES Users(UserID),
     FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID)
@@ -306,9 +305,12 @@ VALUES
 (1, 3);
 
 INSERT INTO Announcement
-(UserID, Title, Content, TargetRole, IsActive)
+(UserID, Title, Message, Content, TargetRole)
 VALUES
-(1, 'Welcome to SIMS', 'Welcome to the new academic semester.', 'All', 1);
+(1, 'Welcome to SIMS',
+ 'Welcome to the new academic semester.',
+ 'Welcome to the new academic semester.',
+ 'All');
 
 INSERT INTO AcademicCalendar
 (EventName, EventDate, Description, EventType, IsActive)
@@ -320,3 +322,6 @@ SELECT * FROM Lecturer;
 SELECT * FROM Student;
 SELECT * FROM Course;
 SELECT * FROM Subject;
+
+
+

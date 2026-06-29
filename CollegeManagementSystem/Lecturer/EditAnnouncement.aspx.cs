@@ -45,7 +45,7 @@ namespace StudentManagementSystem
 
         SELECT
             Title,
-            Content AS Message
+            COALESCE(NULLIF(Content, ''), Message) AS Message
 
         FROM Announcement
 
@@ -94,6 +94,7 @@ namespace StudentManagementSystem
 
         SET
             Title=@Title,
+            Message=@Message,
             Content=@Message
 
         WHERE AnnouncementID=@ID

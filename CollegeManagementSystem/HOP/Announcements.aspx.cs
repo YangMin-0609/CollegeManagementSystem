@@ -68,7 +68,16 @@ namespace CollegeManagementSystem.HOP
         {
             try
             {
-                gvAnnouncements.DataSource = DB.Query("SELECT * FROM Announcement ORDER BY PostedDate DESC");
+                gvAnnouncements.DataSource = DB.Query(@"
+                    SELECT
+                        AnnouncementID,
+                        Title,
+                        COALESCE(NULLIF(Content, ''), Message) AS Content,
+                        TargetRole,
+                        CreatedDate AS PostedDate,
+                        NULL AS ExpiryDate
+                    FROM Announcement
+                    ORDER BY CreatedDate DESC");
                 gvAnnouncements.DataBind();
             }
             catch
@@ -91,7 +100,10 @@ namespace CollegeManagementSystem.HOP
             try
             {
                 DB.NonQuery(
-                    "INSERT INTO Announcement (UserID, Title, Content, TargetRole, PostedDate, IsActive) VALUES (@UserID, @Title, @Content, @TargetRole, GETDATE(), 1)",
+                    @"INSERT INTO Announcement
+                      (UserID, Title, Message, Content, TargetRole, CreatedDate)
+                      VALUES
+                      (@UserID, @Title, @Content, @Content, @TargetRole, GETDATE())",
                     new[]
                     {
                         new SqlParameter("@UserID", userId),
@@ -103,10 +115,9 @@ namespace CollegeManagementSystem.HOP
                 lblMessage.Text = "Announcement posted.";
                 txtTitle.Text = txtContent.Text = "";
             }
-            catch
+            catch (Exception ex)
             {
-                // Likely the Announcement table is missing; show friendly message instead of crashing
-                lblMessage.Text = "Unable to post announcement: announcements feature not available (missing table).";
+                lblMessage.Text = "Unable to post announcement: " + ex.Message;
                 return;
             }
 

@@ -165,6 +165,11 @@ OnItemCommand="rptAnnouncement_ItemCommand">
 </div>
 
 <div class="post-date">
+    Target :
+    <%# Eval("TargetRole") %>
+</div>
+
+<div class="post-date">
     Posted :
     <%# Eval("CreatedDate","{0:dd MMM yyyy hh:mm tt}") %>
 </div>
@@ -179,7 +184,8 @@ OnItemCommand="rptAnnouncement_ItemCommand">
     Text="Edit"
     CssClass="action-btn edit-btn"
     CommandName="EditAnnouncement"
-    CommandArgument='<%# Eval("AnnouncementID") %>' />
+    CommandArgument='<%# Eval("AnnouncementID") %>'
+    Visible='<%# Convert.ToBoolean(Eval("CanManage")) %>' />
 
 <asp:Button
     ID="btnDelete"
@@ -188,6 +194,7 @@ OnItemCommand="rptAnnouncement_ItemCommand">
     CssClass="action-btn delete-btn"
     CommandName="DeleteAnnouncement"
     CommandArgument='<%# Eval("AnnouncementID") %>'
+    Visible='<%# Convert.ToBoolean(Eval("CanManage")) %>'
     OnClientClick="return confirm('Delete this announcement?');" />
 
 </div>

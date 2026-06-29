@@ -89,10 +89,10 @@ namespace StudentManagementSystem
             UserID,
             SubjectID,
             Title,
+            Message,
             Content,
             TargetRole,
-            PostedDate,
-            IsActive
+            CreatedDate
         )
 
         VALUES
@@ -101,9 +101,9 @@ namespace StudentManagementSystem
             @SubjectID,
             @Title,
             @Message,
+            @Message,
             'Student',
-            GETDATE(),
-            1
+            GETDATE()
         )";
 
             SqlCommand cmd =

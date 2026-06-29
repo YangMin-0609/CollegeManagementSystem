@@ -200,6 +200,37 @@ namespace StudentManagementSystem
 
             dt.Rows.Add("Welcome Message", $"Welcome back {Session["StudentName"]}!", DateTime.Now);
 
+            try
+            {
+                using (SqlConnection announcementConn = new SqlConnection(connStr))
+                {
+                    string announcementQuery = @"
+                        SELECT Title,
+                               COALESCE(NULLIF(Content, ''), Message) AS Message,
+                               CreatedDate AS NotificationDate
+                        FROM Announcement
+                        WHERE (TargetRole = 'Student' OR TargetRole = 'All')
+                        ORDER BY CreatedDate DESC";
+
+                    SqlCommand announcementCmd = new SqlCommand(announcementQuery, announcementConn);
+                    SqlDataAdapter announcementDa = new SqlDataAdapter(announcementCmd);
+                    DataTable announcementDt = new DataTable();
+                    announcementDa.Fill(announcementDt);
+
+                    foreach (DataRow row in announcementDt.Rows)
+                    {
+                        dt.Rows.Add(
+                            row["Title"].ToString(),
+                            row["Message"].ToString(),
+                            Convert.ToDateTime(row["NotificationDate"]));
+                    }
+                }
+            }
+            catch
+            {
+                // Keep student dashboard working even if the Announcement table is not available.
+            }
+
             SqlConnection conn = new SqlConnection(connStr);
             string query = "SELECT COUNT(*) FROM ATTENDENCE WHERE StudentID = @StudentID AND Attendence = 0";
             SqlCommand cmd = new SqlCommand(query, conn);

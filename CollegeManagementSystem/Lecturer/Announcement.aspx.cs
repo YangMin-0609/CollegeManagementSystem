@@ -39,18 +39,28 @@ namespace StudentManagementSystem
         SELECT
             a.AnnouncementID,
             a.Title,
-            a.Content AS Message,
+            COALESCE(NULLIF(a.Content, ''), a.Message) AS Message,
             s.Subject_Name AS CourseName,
-            a.PostedDate AS CreatedDate
+            a.CreatedDate AS CreatedDate,
+            a.TargetRole,
+            CASE
+                WHEN a.UserID = @UserID THEN 1
+                ELSE 0
+            END AS CanManage
 
         FROM Announcement a
 
         LEFT JOIN Subject s
         ON a.SubjectID = s.SubjectID
 
-        WHERE a.UserID = @UserID
+        WHERE
+        (
+            a.UserID = @UserID
+            OR a.TargetRole = 'Lecturer'
+            OR a.TargetRole = 'All'
+        )
 
-        ORDER BY a.PostedDate DESC";
+        ORDER BY a.CreatedDate DESC";
 
             SqlCommand cmd =
                 new SqlCommand(query, conn);
@@ -105,7 +115,7 @@ namespace StudentManagementSystem
 
         private void DeleteAnnouncement(
             int announcementID)
-        {
+        { 
             SqlConnection conn =
                 new SqlConnection(connStr);
 
